@@ -1,0 +1,36 @@
+{
+  "title": "Cyclical Geometric Quantum Electrodynamics (CG-QED): Finite Compton-Scale Manifold Dynamics, U(1) Gauge Covariance, and Phase-Perturbative Anomalous Magnetic Moment",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Formal Lean 4 / Mathlib verification suite (QEDExtension.lean) and LaTeX manuscript (PREPRINT-2026-GSL-02) formulating Cyclical Geometric Quantum Electrodynamics (CG-QED) on the nine-stage Continuous Parametric Singularity Loop.",
+  "creators": [
+    {
+      "name": "Gantt, Andrew Casey",
+      "affiliation": "Independent Researcher, USA"
+    }
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Quantum Electrodynamics",
+    "Zitterbewegung",
+    "Anomalous Magnetic Moment",
+    "Formal Verification",
+    "Differential Geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24919222",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25116801",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ]
+}

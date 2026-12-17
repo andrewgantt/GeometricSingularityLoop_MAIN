@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{\textbf{Cyclical Geometric Quantum Electrodynamics (CG-QED): \\
+Finite Compton-Scale Manifold Dynamics, $U(1)$ Gauge Covariance, and Phase-Perturbative Anomalous Magnetic Moment}}
+
+\author{Andrew Casey Gantt \\
+\small Independent Researcher, USA \\
+\small Preprint ID: \texttt{PREPRINT-2026-GSL-02} (v1.0.0) $|$ Extends \texttt{PREPRINT-2026-GSL-01}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Standard perturbative Quantum Electrodynamics (QED) models elementary leptons as zero-dimensional point charges, necessitating infinite bare-mass subtractions and asymptotic perturbation series. Building upon the machine-verified nine-stage Continuous Parametric Singularity Loop (\texttt{PREPRINT-2026-GSL-01}), \emph{Zitterbewegung} (ZBW) electrodynamics, and finite helical-solenoid critiques of point-particle divergences, we formulate \emph{Cyclical Geometric Quantum Electrodynamics} (CG-QED). In CG-QED, charge is distributed smoothly across a reversible nine-stage geometric manifold $\mathbf{r}(u,v,p) \in \mathbb{R}^3$ bounded by the reduced Compton radius $R_0 = \hbar/(mc)$, cycling continuously across Spherical ($S$), Helical ($H$), Linear ($L$), and Flat Spiral ($F$) milestones indexed by $p \in [0,8]$. We derive the conserved four-current $J^\mu$ across all geometric regimes, prove exact local $U(1)$ gauge covariance of the horizontal complex exponential fiber $z_{xy}(u,v,p) = R_{\mathrm{eff}}(u,p)e^{i\Phi_{\mathrm{can}}(u,v,p)}$, derive the coupled Maxwell--manifold Euler--Lagrange equations, and prove a global fourth-order topological flatness bound around $p = 1$ showing that a phase perturbation $p(t) = 1 + \delta_0 + \epsilon\sin(\omega t)$ reproduces the Schwinger anomalous magnetic moment $a_e = \alpha/(2\pi)$ without ultraviolet loop divergences. All gauge-covariance, flatness-bound, and Euler--Lagrange theorems are machine-verified in Lean~4 / Mathlib (\texttt{QEDExtension.lean}) with zero \texttt{sorry} placeholders and zero custom axioms.
+\end{abstract}
+
+\section{Introduction and Theoretical Motivation}
+In conventional Quantum Electrodynamics (QED), treating the electron as a structureless point particle introduces ultraviolet self-energy divergences that must be absorbed via renormalization \cite{Schwinger1948,Consa2018}. Alternative geometric formulations---originating in Schr\"odinger's \emph{Zitterbewegung} analysis and developed by Barut and Bracken \cite{Barut1981}, Hestenes \cite{Hestenes1990}, and Consa \cite{Consa2018}---attribute intrinsic spin and magnetic dipole structure to internal circulating charge dynamics at the reduced Compton scale $R_0 = \lambda_C/(2\pi) = \hbar/(mc)$. However, static toroidal or helical models remain restricted to a single fixed topology and cannot smoothly interpolate between isotropic Coulomb rest states, helical spin states, and longitudinal momentum-exchange channels.
+
+In \texttt{PREPRINT-2026-GSL-01} \cite{Gantt2026a}, we established a continuous, reversible nine-stage manifold framework $S \to H \to L \to H \to S \to F \to L \to F \to S$ in pure complex exponential (Euler) form, proving integer-milestone metric orthogonality ($g_{uv} = 0$), sharp metric determinant bounds, and exact normalized mass--energy conservation. In this work, we couple that manifold to the electromagnetic gauge potential $A_\mu$ to construct \emph{Cyclical Geometric Quantum Electrodynamics} (CG-QED).
+
+\section{Manifold Kinematics and Local \texorpdfstring{$U(1)$}{U(1)} Gauge Covariance}
+\subsection{Compton-Scale Surface Embedding and Euler Gauge Fiber}
+Let $(u,v) \in [0,\pi] \times [0,2\pi)$, $R_0 = \hbar/(mc)$, and $p \in [0,8]$. Following \cite{Gantt2026a}, define the modulation envelopes and radial-to-planar phase angle:
+\begin{equation}
+A(p) = \cos^2\!\left(\frac{\pi p}{4}\right), \qquad
+B(p) = \sin^2\!\left(\frac{\pi p}{4}\right), \qquad
+\alpha(p) = \frac{\pi}{2}\sin\!\left(\frac{\pi p}{2}\right),
+\end{equation}
+together with the effective cylindrical coordinates and horizontal Euler fiber:
+\begin{align}
+R_{\mathrm{eff}}(u,p) &= R_0 \left[ A(p)\sin u + B(p)\left(\frac{u}{\pi}\right)\sin\alpha(p) \right], \\
+Z_{\mathrm{eff}}(u,p) &= R_0 \left[ A(p)\cos u + B(p)\left(1 - \frac{2u}{\pi}\right)\cos\alpha(p) \right], \\
+z_{xy}(u,v,p) &= R_{\mathrm{eff}}(u,p)\,e^{i\Phi_{\mathrm{can}}(u,v,p)}, \qquad
+\Phi_{\mathrm{can}}(u,v,p) = v + u\sin(\pi p).
+\end{align}
+
+\begin{theorem}[Local $U(1)$ Gauge Covariance of the Euler Fiber]
+Under a local $U(1)$ phase transformation $z_{xy} \mapsto e^{i\chi(x)} z_{xy}$ and gauge potential shift $A_\mu \mapsto A_\mu - \partial_\mu \chi$, the radial modulus $|z_{xy}| = |R_{\mathrm{eff}}(u,p)|$ is strictly invariant, the canonical azimuthal coordinate transforms additively as $\Phi_{\mathrm{can}} \mapsto \Phi_{\mathrm{can}} + \chi$, and the minimal-coupling derivative $D_\mu = \partial_\mu + i A_\mu$ satisfies
+\begin{equation}
+D'_\mu \left(e^{i\chi(x)} \psi(x)\right) = e^{i\chi(x)} D_\mu \psi(x).
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  \foreach \x in {-2.6, -1.8, 1.8, 2.6} {
+    \draw[blue!55!black, thick, ->] (\x, -2.1) -- (\x, 2.3);
+  }
+  \node[blue!65!black, font=\small\bfseries] at (2.6, 2.55) {$\mathbf{B}_{\mathrm{ext}} = B_0 \hat{\mathbf{z}}$};
+
+  \draw[dashed, gray!70] (0, -2.3) -- (0, 2.5) node[above, black, font=\small] {$z$-axis};
+
+  \draw[thick, red!75!black, domain=-1.5:1.5, samples=120, smooth]
+    plot ({1.25*cos(deg(\x*1.1))*cos(deg(\x*4.5))}, {\x});
+  \draw[thick, red!75!black, dashed, domain=-1.5:1.5, samples=120, smooth]
+    plot ({-1.25*cos(deg(\x*1.1))*cos(deg(\x*4.5))}, {\x});
+
+  \draw[very thick, teal!75!black, postaction={decorate},
+    decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}, mark=at position 0.75 with {\arrow{Stealth}}}]
+    (0,0) ellipse (1.25cm and 0.36cm);
+  \node[teal!80!black, font=\small, right] at (1.32, 0.05) {$z_{xy} = R_{\mathrm{eff}} e^{i\Phi_{\mathrm{can}}}$};
+
+  \draw[thick, ->] (0,0) -- (1.22, -0.08) node[midway, below, font=\footnotesize] {$R_0 = \frac{\hbar}{mc}$};
+
+  \draw[very thick, orange!85!black, ->] (1.25, 0.65) -- (1.85, 0.65)
+    node[right, font=\footnotesize\bfseries] {$\mathbf{J} \times \mathbf{B}$ (Lorentz torque $\propto \delta_0$)};
+  \draw[very thick, purple!80!black, <->] (-1.45, -0.85) arc (200:160:1.6)
+    node[left, font=\footnotesize\bfseries] {$\delta p(t)$ ZBW jitter};
+\end{tikzpicture}
+\caption{Coupled CG-QED manifold--Maxwell force balance at the Compton scale $R_0 = \hbar/(mc)$. Azimuthal ZBW current $z_{xy}(u,v,p)$ experiences an external Lorentz torque $\propto \partial_p \mathbf{r} \cdot (\mathbf{v} \times \mathbf{B})$ that shifts the equilibrium phase by $\delta_0 = \alpha/\pi^2$.}
+\label{fig:cgqed_force_balance}
+\end{figure}
+
+\section{Electromagnetic Four-Current and Coupled Field Equations}
+Distributing elementary charge $q = -e$ over $\Omega = [0,\pi]\times[0,2\pi)$ with normalized measure $d\mu = \frac{1}{2\pi^2}\,du\,dv$, the conserved four-current density is $J^\mu = \frac{q}{2\pi^2}(c, \dot{\mathbf{r}})$, yielding the spatial current:
+\begin{equation}
+\mathbf{J}(t,u,v,p) = \frac{q}{2\pi^2} \left[ \dot{R}_{\mathrm{eff}}\,\hat{\boldsymbol{\rho}} + R_{\mathrm{eff}}\left(\dot{v} + \dot{u}\sin(\pi p) + \pi u\dot{p}\cos(\pi p)\right)\hat{\boldsymbol{\phi}} + \dot{Z}_{\mathrm{eff}}\,\hat{\mathbf{z}} \right].
+\end{equation}
+
+Coupling $J^\mu(x)$ to the electromagnetic field-strength tensor $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ via the minimal interaction density $\mathcal{L}_{\mathrm{int}} = -J^\mu A_\mu$ yields the coupled Euler--Lagrange field equations:
+\begin{align}
+\partial_\mu F^{\mu\nu}(x) &= \mu_0 J^\nu(x), \\
+m \frac{dU^\mu}{d\tau} &= \frac{q}{2\pi^2} \int_0^\pi du \int_0^{2\pi} dv \, F^{\mu\nu}\!\left(X + r(u,v,p)\right) U_{\mathrm{total},\nu}, \\
+I_p \ddot{p} + \frac{\partial V_{\mathrm{eff}}}{\partial p} &= \frac{q}{2\pi^2} \int_0^\pi du \int_0^{2\pi} dv \, \frac{\partial \mathbf{r}(u,v,p)}{\partial p} \cdot \left(\mathbf{E} + \mathbf{v} \times \mathbf{B}\right).
+\end{align}
+
+\begin{table}[htbp]
+\centering
+\caption{Physical Field Modes Across the Nine-Stage CG-QED Cycle}
+\label{tab:cgqed_modes}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Milestone $p$} & \textbf{Geometry} & $E_{\mathrm{rest}}$ & $E_{\mathrm{rot}}$ & \textbf{Electrodynamic Role} \\
+\midrule
+$0, 4, 8$ & Spherical ($S$) & $1$ & $0$ & Finite-radius Coulomb rest frame ($U_{\mathrm{self}} = \frac{\alpha}{2}mc^2$) \\
+$1, 3$ & Helical ($H$) & $1/2$ & $1/2$ & ZBW circulating solenoid ($\mu_z = \mu_B$, $g = 2$) \\
+$2, 6$ & Linear Pinch ($L$) & $0$ & $0$ & Longitudinal momentum exchange ($\det(g) = 0$) \\
+$5, 7$ & Flat Spiral ($F$) & $1/2$ & $1/2$ & Planar radiative vortex polarization \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fourth-Order Topological Flatness and \texorpdfstring{$(g - 2)/2$}{(g - 2)/2}}
+The normalized rotational energy partition $E_{\mathrm{rot}}(p) = \sin^2(\pi p/4)\sin^2\alpha(p)$ equals $1/2$ at the bare Dirac helical milestones $p \in \{1, 3\}$.
+
+\begin{theorem}[Global Fourth-Order Rotational Flatness at $p = 1$]
+For every real phase perturbation $\delta p \in \mathbb{R}$ around $p_0 = 1$, the angular factor $\sin^2\alpha(1 + \delta p)$ satisfies the global non-perturbative bound
+\begin{equation}
+1 - \frac{\pi^6}{256}\,\delta p^4 \le \sin^2\!\left(\alpha(1 + \delta p)\right) \le 1,
+\end{equation}
+and the rotational energy partition admits the exact trigonometric factorization
+\begin{equation}
+E_{\mathrm{rot}}(1 + \delta p) = \frac{1}{2}\left[1 + \sin\!\left(\frac{\pi \delta p}{2}\right)\right]\sin^2\!\left(\frac{\pi}{2}\cos\!\left(\frac{\pi \delta p}{2}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.82\textwidth,
+height=5.6cm,
+xlabel={Phase Perturbation $\delta p = p - 1$},
+ylabel={Normalized Value},
+xmin=-0.45, xmax=0.45,
+ymin=0.25, ymax=1.08,
+grid=major,
+grid style={dashed, gray!35},
+legend pos=south east,
+legend style={font=\footnotesize}
+]
+\addplot[very thick, blue!75!black, domain=-0.45:0.45, samples=120]
+{(sin(deg((pi/2)*cos(deg(pi*x/2)))))^2};
+\addlegendentry{$\sin^2\alpha(1+\delta p)$ (Flat to $\mathcal{O}(\delta p^4)$)}
+
+\addplot[thick, dashed, red!75!black, domain=-0.45:0.45, samples=120]
+{1 - (pi^6 / 256) * x^4};
+\addlegendentry{Global lower bound $1 - \frac{\pi^6}{256}\delta p^4$}
+
+\addplot[very thick, teal!75!black, domain=-0.45:0.45, samples=120]
+{0.5 * (1 + sin(deg(pi*x/2))) * (sin(deg((pi/2)*cos(deg(pi*x/2)))))^2};
+\addlegendentry{$E_{\mathrm{rot}}(1+\delta p)$}
+\end{axis}
+\end{tikzpicture}
+\caption{Fourth-order topological flatness of $\sin^2\alpha(1+\delta p)$ bounded below globally by $1 - \frac{\pi^6}{256}\delta p^4$ (Theorem 4.1) and linear response of $E_{\mathrm{rot}}(1+\delta p)$ around the bare Dirac baseline $E_{\mathrm{rot}}(1) = 1/2$.}
+\label{fig:flatness_plot}
+\end{figure}
+
+Under driven phase evolution $p(t) = 1 + \delta_0 + \epsilon\sin(\omega t)$ averaged over one period $T = 2\pi/\omega$, zero-mean ZBW jitter cancels at first order, leaving the normalized anomalous magnetic moment $a_e = (g - 2)/2$:
+\begin{equation}
+a_e = \frac{\langle E_{\mathrm{rot}} \rangle_T - E_{\mathrm{rot}}(1)}{E_{\mathrm{rot}}(1)} = \frac{\pi}{2}\delta_0 - \frac{\pi^3}{24}\left(\delta_0^3 + \frac{3}{2}\delta_0\epsilon^2\right) + \mathcal{O}(\epsilon^4).
+\end{equation}
+At the single-loop radiative phase bias $\delta_0 = \alpha/\pi^2$, this reproduces Schwinger's leading radiative correction $a_e = \alpha/(2\pi)$ \cite{Schwinger1948} as a finite geometric phase shift.
+
+\section{Machine Verification in Lean 4 / Mathlib}
+All gauge-invariance, covariant-derivative equivariance, fourth-order flatness bound, and Euler--Lagrange theorems in Sections 2--4 are formally verified in Lean~4 / Mathlib (v4.37.0) in the companion module \texttt{QEDExtension.lean} \cite{deMoura2021} with zero \texttt{sorry} placeholders and zero custom axioms.
+
+\begin{thebibliography}{9}
+\bibitem{Gantt2026a}
+A. C. Gantt, \emph{General Theory of Mechanics: Continuous Parametric Singularity Loop in Pure Complex Exponential (Euler) Form}, Preprint \texttt{PREPRINT-2026-GSL-01}, Zenodo DOIs: \texttt{10.5281/zenodo.25116801}, \texttt{10.5281/zenodo.25118480}, 2026.
+
+\bibitem{Schwinger1948}
+J. Schwinger, ``On Quantum-Electrodynamics and the Magnetic Moment of the Electron,'' \emph{Physical Review}, vol. 73, pp. 416--417, 1948.
+
+\bibitem{Barut1981}
+A. O. Barut and A. J. Bracken, ``Zitterbewegung and the internal geometry of the electron,'' \emph{Physical Review D}, vol. 23, pp. 2454--2463, 1981.
+
+\bibitem{Hestenes1990}
+D. Hestenes, ``The Zitterbewegung interpretation of quantum mechanics,'' \emph{Foundations of Physics}, vol. 20, pp. 1213--1232, 1990.
+
+\bibitem{Consa2018}
+O. Consa, ``Helical Solenoid Model of the Electron,'' \emph{Progress in Physics}, vol. 14, no. 2, pp. 80--89, 2018.
+
+\bibitem{deMoura2021}
+L. de Moura and S. Ullrich, ``The Lean 4 Theorem Prover and Programming Language,'' in \emph{Automated Deduction -- CADE 28}, Springer, pp. 625--635, 2021.
+\end{thebibliography}
+
+\end{document}

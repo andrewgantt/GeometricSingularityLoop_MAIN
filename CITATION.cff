@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Cyclical Geometric Quantum Electrodynamics (CG-QED) & Continuous Parametric Singularity Loop"
+message: "If you use this software or formalization, please cite both the Lean 4 formalization archive and the accompanying preprints."
+type: software
+authors:
+  - family-names: "Gantt"
+    given-names: "Andrew Casey"
+    affiliation: "Independent Researcher, USA"
+version: "1.3.0"
+date-released: "2026-12-17"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24919222"
+    description: "Lean 4 / Mathlib Formalization Archive"
+  - type: doi
+    value: "10.5281/zenodo.25116801"
+    description: "PREPRINT-2026-GSL-01 Manuscript Archive"
+  - type: other
+    value: "PREPRINT-2026-GSL-02"
+    description: "Cyclical Geometric Quantum Electrodynamics (CG-QED)"
+repository-code: "https://github.com/andrewgantt/GeometricSingularityLoop"
+license: "MIT"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "Formal Verification"
+  - "Differential Geometry"
+  - "Quantum Electrodynamics"
+  - "Zitterbewegung"
+  - "Anomalous Magnetic Moment"

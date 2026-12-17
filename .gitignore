@@ -1,0 +1,9 @@
+.lake/
+build/
+*.olean
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+.DS_Store
