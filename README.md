@@ -36,3 +36,4 @@
 ot\sim \gamma} \|z(\gamma')\|e^{a(\gamma')} \le a(\gamma)$), sub-unity activity suppression ($\|z(\gamma)\| < 1$), and volume-uniform strong-coupling bounds.
 13. `AsymptoticFreedomRGScale.lean` — Pure-glue $SU(3)$ one-loop beta coefficient ($b_0 = 11/(16\pi^2) > 0$), monotonic asymptotic freedom ($g_s^2(a_1) < g_s^2(a_2)$ for $a_1 < a_2$), and dimensional transmutation scale invariance ($\Delta_{	ext{phys}} = c_{	ext{gap}}\Lambda_{	ext{QCD}} > 0$).
 14. `BlockSpinRGStep.lean` — Gauge-covariant block-spin link composition, coarse plaquette trace invariance, and exponential Peierls suppression ($xp(-c/g_s^2)$) of large-field fluctuations.
+15. `RGTransferMatrixGap.lean` — Transfer-matrix strict contraction ($\lambda_1 = e^{-a\Delta} \in (0,1)$), Kato–Weyl spectral gap stability ($\Delta_{	ext{eff}} \ge \Delta_0 - 2arepsilon$), and multi-scale infrared lower bound ($\Delta_N \ge \Delta_0 - arepsilon_{	ext{tot}} > 0$).
