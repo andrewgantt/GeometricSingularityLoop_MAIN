@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "Cyclical Geometric Quantum Electrodynamics (CG-QED)"
-message: "If you use this software or formalization, please cite both the Lean 4 formalization archive and the accompanying preprints."
+message: "If you use this software or formalization, please cite the CG-QED Zenodo archive alongside the foundational formalization and preprints."
 type: software
 authors:
   - family-names: "Gantt"
@@ -8,7 +8,11 @@ authors:
     affiliation: "Independent Researcher, USA"
 version: "1.0.0"
 date-released: "2026-12-17"
+doi: "10.5281/zenodo.25362921"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25362921"
+    description: "Cyclical Geometric Quantum Electrodynamics (CG-QED) Archive & Lean 4 Extension"
   - type: doi
     value: "10.5281/zenodo.24919222"
     description: "Foundational Lean 4 / Mathlib Formalization Archive"

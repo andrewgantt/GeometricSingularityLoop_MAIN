@@ -1,11 +1,16 @@
 # GeometricSingularityLoop_QED — Cyclical Geometric Quantum Electrodynamics (CG-QED)
 
+[![DOI](https://zenodo.org)](https://doi.org)
+[![Lean 4](https://shields.io)](https://github.io)
+[![Mathlib](https://shields.io)](https://github.com)
+
 - **Author:** Andrew Casey Gantt (Independent Researcher, USA)
 - **Preprint ID:** `PREPRINT-2026-GSL-02` (v1.0.0)
+- **CG-QED Zenodo Archive DOI:** [`10.5281/zenodo.25362921`](https://doi.org)
 - **Repository:** `https://github.com/andrewgantt/GeometricSingularityLoop_QED`
 - **Lean / Mathlib Version:** Lean v4.37.0 (Zero `sorry` placeholders, zero custom axioms)
-- **Foundational Lean 4 Archive DOI:** `10.5281/zenodo.24919222`
-- **Foundational Preprint DOI (`PREPRINT-2026-GSL-01`):** `10.5281/zenodo.25116801`
+- **Foundational Lean 4 Archive DOI:** [`10.5281/zenodo.24919222`](https://doi.org)
+- **Foundational Preprint DOI (`PREPRINT-2026-GSL-01`):** [`10.5281/zenodo.25116801`](https://doi.org)
 
 ---
 
@@ -32,6 +37,23 @@ This repository houses the machine-verified Lean 4 / Mathlib formalization (`QED
 | `angular_factor_fourth_order_bound` | $1 - \frac{\pi^6}{256}\delta p^4 \le \sin^2\alpha(1+\delta p) \le 1$ | Global non-perturbative fourth-order topological flatness bound |
 | `maxwell_euler_lagrange_derivatives` | $\frac{\partial \mathcal{L}_{\mathrm{em}}}{\partial F} = -\frac{F}{2\mu_0},\ \frac{\partial \mathcal{L}_{\mathrm{em}}}{\partial A} = -J$ | Variational Maxwell field-equation derivatives |
 | `phase_driver_euler_lagrange` | $I_p\ddot{p} + \frac{\partial V_{\mathrm{eff}}}{\partial p} = \frac{\partial W_{\mathrm{em}}}{\partial p}$ | Coupled internal phase-driver equation of motion |
+
+---
+
+## Citation
+
+```bibtex
+@software{Gantt2026_CGQED,
+  author       = {Gantt, Andrew Casey},
+  title        = {Cyclical Geometric Quantum Electrodynamics (CG-QED)},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25362921},
+  url          = {https://doi.org}
+}
+```
 
 ---
 
