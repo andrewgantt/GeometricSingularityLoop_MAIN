@@ -22,7 +22,7 @@ Finite Compton-Scale Manifold Dynamics, $U(1)$ Gauge Covariance, and Phase-Pertu
 
 \author{Andrew Casey Gantt \\
 \small Independent Researcher, USA \\
-\small Preprint ID: \texttt{PREPRINT-2026-GSL-02} (v1.0.0) $|$ Extends \texttt{PREPRINT-2026-GSL-01}}
+\small Preprint ID: \texttt{PREPRINT-2026-GSL-02} (v1.0.0) $|$ Code Archive DOI: \href{https://doi.org}{\texttt{10.5281/zenodo.25362921}}}
 
 \date{December 2026}
 
@@ -31,7 +31,7 @@ Finite Compton-Scale Manifold Dynamics, $U(1)$ Gauge Covariance, and Phase-Pertu
 \maketitle
 
 \begin{abstract}
-Standard perturbative Quantum Electrodynamics (QED) models elementary leptons as zero-dimensional point charges, necessitating infinite bare-mass subtractions and asymptotic perturbation series. Building upon the machine-verified nine-stage Continuous Parametric Singularity Loop (\texttt{PREPRINT-2026-GSL-01}), \emph{Zitterbewegung} (ZBW) electrodynamics, and finite helical-solenoid critiques of point-particle divergences, we formulate \emph{Cyclical Geometric Quantum Electrodynamics} (CG-QED). In CG-QED, charge is distributed smoothly across a reversible nine-stage geometric manifold $\mathbf{r}(u,v,p) \in \mathbb{R}^3$ bounded by the reduced Compton radius $R_0 = \hbar/(mc)$, cycling continuously across Spherical ($S$), Helical ($H$), Linear ($L$), and Flat Spiral ($F$) milestones indexed by $p \in [0,8]$. We derive the conserved four-current $J^\mu$ across all geometric regimes, prove exact local $U(1)$ gauge covariance of the horizontal complex exponential fiber $z_{xy}(u,v,p) = R_{\mathrm{eff}}(u,p)e^{i\Phi_{\mathrm{can}}(u,v,p)}$, derive the coupled Maxwell--manifold Euler--Lagrange equations, and prove a global fourth-order topological flatness bound around $p = 1$ showing that a phase perturbation $p(t) = 1 + \delta_0 + \epsilon\sin(\omega t)$ reproduces the Schwinger anomalous magnetic moment $a_e = \alpha/(2\pi)$ without ultraviolet loop divergences. All gauge-covariance, flatness-bound, and Euler--Lagrange theorems are machine-verified in Lean~4 / Mathlib (\texttt{QEDExtension.lean}) with zero \texttt{sorry} placeholders and zero custom axioms.
+Standard perturbative Quantum Electrodynamics (QED) models elementary leptons as zero-dimensional point charges, necessitating infinite bare-mass subtractions and asymptotic perturbation series. Building upon the machine-verified nine-stage Continuous Parametric Singularity Loop (\texttt{PREPRINT-2026-GSL-01}), \emph{Zitterbewegung} (ZBW) electrodynamics, and finite helical-solenoid critiques of point-particle divergences, we formulate \emph{Cyclical Geometric Quantum Electrodynamics} (CG-QED). In CG-QED, charge is distributed smoothly across a reversible nine-stage geometric manifold $\mathbf{r}(u,v,p) \in \mathbb{R}^3$ bounded by the reduced Compton radius $R_0 = \hbar/(mc)$, cycling continuously across Spherical ($S$), Helical ($H$), Linear ($L$), and Flat Spiral ($F$) milestones indexed by $p \in [0,8]$. We derive the conserved four-current $J^\mu$ across all geometric regimes, prove exact local $U(1)$ gauge covariance of the horizontal complex exponential fiber $z_{xy}(u,v,p) = R_{\mathrm{eff}}(u,p)e^{i\Phi_{\mathrm{can}}(u,v,p)}$, derive the coupled Maxwell--manifold Euler--Lagrange equations, and prove a global fourth-order topological flatness bound around $p = 1$ showing that a phase perturbation $p(t) = 1 + \delta_0 + \epsilon\sin(\omega t)$ reproduces the Schwinger anomalous magnetic moment $a_e = \alpha/(2\pi)$ without ultraviolet loop divergences. All gauge-covariance, flatness-bound, and Euler--Lagrange theorems are machine-verified in Lean~4 / Mathlib (\texttt{QEDExtension.lean}, DOI: \texttt{10.5281/zenodo.25362921}) with zero \texttt{sorry} placeholders and zero custom axioms.
 \end{abstract}
 
 \section{Introduction and Theoretical Motivation}
@@ -132,7 +132,7 @@ For every real phase perturbation $\delta p \in \mathbb{R}$ around $p_0 = 1$, th
 \end{equation}
 and the rotational energy partition admits the exact trigonometric factorization
 \begin{equation}
-E_{\mathrm{rot}}(1 + \delta p) = \frac{1}{2}\left[1 + \sin\!\left(\frac{\pi \delta p}{2}\right)\right]\sin^2\!\left(\frac{\pi}{2}\cos\!\left(\frac{\pi \delta p}{2}\right)\right).
+E_{\mathrm{rot}}(1 + \delta p) = \frac{1}{2}\left[1 + \sin!\left(\frac{\pi \delta p}{2}\right)\right]\sin^2\!\left(\frac{\pi}{2}\cos!\left(\frac{\pi \delta p}{2}\right)\right).
 \end{equation}
 \end{theorem}
 
@@ -175,11 +175,14 @@ a_e = \frac{\langle E_{\mathrm{rot}} \rangle_T - E_{\mathrm{rot}}(1)}{E_{\mathrm
 At the single-loop radiative phase bias $\delta_0 = \alpha/\pi^2$, this reproduces Schwinger's leading radiative correction $a_e = \alpha/(2\pi)$ \cite{Schwinger1948} as a finite geometric phase shift.
 
 \section{Machine Verification in Lean 4 / Mathlib}
-All gauge-invariance, covariant-derivative equivariance, fourth-order flatness bound, and Euler--Lagrange theorems in Sections 2--4 are formally verified in Lean~4 / Mathlib (v4.37.0) in the companion module \texttt{QEDExtension.lean} \cite{deMoura2021} with zero \texttt{sorry} placeholders and zero custom axioms.
+All gauge-invariance, covariant-derivative equivariance, fourth-order flatness bound, and Euler--Lagrange theorems in Sections 2--4 are formally verified in Lean~4 / Mathlib (v4.37.0) in the companion module \texttt{QEDExtension.lean} \cite{Gantt2026b,deMoura2021} with zero \texttt{sorry} placeholders and zero custom axioms.
 
 \begin{thebibliography}{9}
 \bibitem{Gantt2026a}
 A. C. Gantt, \emph{General Theory of Mechanics: Continuous Parametric Singularity Loop in Pure Complex Exponential (Euler) Form}, Preprint \texttt{PREPRINT-2026-GSL-01}, Zenodo DOIs: \texttt{10.5281/zenodo.25116801}, \texttt{10.5281/zenodo.25118480}, 2026.
+
+\bibitem{Gantt2026b}
+A. C. Gantt, \emph{Cyclical Geometric Quantum Electrodynamics (CG-QED) — Lean 4 / Mathlib Formalization (\texttt{QEDExtension.lean})}, Zenodo DOI: \texttt{10.5281/zenodo.25362921}, 2026.
 
 \bibitem{Schwinger1948}
 J. Schwinger, ``On Quantum-Electrodynamics and the Magnetic Moment of the Electron,'' \emph{Physical Review}, vol. 73, pp. 416--417, 1948.
