@@ -18,10 +18,6 @@ open Complex Real Matrix
 
 namespace CyclicalGeometricLatticeSU3
 
-/-!
-## 1. Gell-Mann Generators & Fundamental `SU(3)` Casimir Operator `C₂(3) = (4/3) I₃`
--/
-
 def gm1 : Matrix (Fin 3) (Fin 3) ℂ := !![0, 1, 0; 1, 0, 0; 0, 0, 0]
 def gm2 : Matrix (Fin 3) (Fin 3) ℂ := !![0, -Complex.I, 0; Complex.I, 0, 0; 0, 0, 0]
 def gm3 : Matrix (Fin 3) (Fin 3) ℂ := !![1, 0, 0; 0, -1, 0; 0, 0, 0]
@@ -68,12 +64,10 @@ lemma gm8_sq : gm8 * gm8 = ((1 / 3 : ℝ) : ℂ) • !![1, 0, 0; 0, 1, 0; 0, 0, 
     · simp [gm8, hsq]
       try linear_combination 4 * hsq
 
-/-- Quadratic Casimir operator `C₂ = ∑_{a=1}^8 (gm_a / 2)²` in the fundamental `3` representation -/
 def fundCasimir : Matrix (Fin 3) (Fin 3) ℂ :=
   ((1 / 4 : ℝ) : ℂ) •
     (gm1 * gm1 + gm2 * gm2 + gm3 * gm3 + gm4 * gm4 + gm5 * gm5 + gm6 * gm6 + gm7 * gm7 + gm8 * gm8)
 
-/-- Theorem 1.1: The fundamental representation Casimir operator equals `(4 / 3) I₃`. -/
 theorem fundCasimir_eq_four_thirds :
     fundCasimir = ((4 / 3 : ℝ) : ℂ) • (1 : Matrix (Fin 3) (Fin 3) ℂ) := by
   unfold fundCasimir
@@ -81,16 +75,9 @@ theorem fundCasimir_eq_four_thirds :
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> norm_num
 
-/-!
-## 2. Wilson Plaquette Action Gauge Invariance
--/
-
-/-- Wilson plaquette action `S_W(U) = β (1 - (1/3) Re Tr(U))` -/
 def wilsonPlaquetteAction (β : ℝ) (U : Matrix (Fin 3) (Fin 3) ℂ) : ℝ :=
   β * (1 - (1 / 3) * (Matrix.trace U).re)
 
-/-- Theorem 2.1: Gauge invariance of the Wilson plaquette action under `U ↦ V * U * V_inv`
-    whenever `V_inv * V = 1`. -/
 theorem wilson_action_gauge_invariant (β : ℝ) (U V V_inv : Matrix (Fin 3) (Fin 3) ℂ)
     (h_inv : V_inv * V = 1) :
     wilsonPlaquetteAction β (V * U * V_inv) = wilsonPlaquetteAction β U := by
@@ -99,27 +86,17 @@ theorem wilson_action_gauge_invariant (β : ℝ) (U V V_inv : Matrix (Fin 3) (Fi
     rw [Matrix.trace_mul_cycle, h_inv, Matrix.one_mul]
   rw [h_tr]
 
-/-- Theorem 2.2: The trivial vacuum configuration `U = I₃` has zero Wilson action (`S_W(I₃) = 0`). -/
 theorem wilson_vacuum_action_zero (β : ℝ) :
     wilsonPlaquetteAction β 1 = 0 := by
   unfold wilsonPlaquetteAction
   simp [Matrix.trace]
 
-/-!
-## 3. Strong-Coupling Glueball Mass Gap & Representation Spectrum at Compton Spacing `a = R₀`
--/
-
-/-- Kogut–Susskind electric energy `E(C₂) = (g_s² / (2 R₀)) * C₂` -/
 def electricEnergy (g_s R₀ C₂ : ℝ) : ℝ :=
   (g_s ^ 2 / (2 * R₀)) * C₂
 
-/-- Lowest color-singlet two-gluon glueball excitation (`C₂ = 3 + 3 = 6`) minus singlet vacuum (`C₂ = 0`) -/
 def strongCouplingGlueballGap (g_s R₀ : ℝ) : ℝ :=
   electricEnergy g_s R₀ 6 - electricEnergy g_s R₀ 0
 
-/-- Theorem 3.1 (Strict Positivity of Strong-Coupling Glueball Mass Gap):
-    For any nonzero gauge coupling `g_s ≠ 0` and positive Compton lattice spacing `R₀ > 0`,
-    the lowest excited glueball mass gap satisfies `Δ_gap = 3 g_s² / R₀ > 0`. -/
 theorem glueball_mass_gap_pos (g_s R₀ : ℝ) (hg : g_s ≠ 0) (hR₀ : 0 < R₀) :
     strongCouplingGlueballGap g_s R₀ = 3 * g_s ^ 2 / R₀ ∧
     0 < strongCouplingGlueballGap g_s R₀ := by
@@ -131,8 +108,6 @@ theorem glueball_mass_gap_pos (g_s R₀ : ℝ) (hg : g_s ≠ 0) (hR₀ : 0 < R�
   have hg2 : 0 < g_s ^ 2 := sq_pos_of_ne_zero hg
   positivity
 
-/-- Theorem 3.2 (Strict Ordering of Representation Energies `E(1) < E(3) < E(8) < E(8 ⊗ 8)`):
-    Across Casimir eigenvalues `0 < 4/3 < 3 < 6`, the electric energies are strictly ordered. -/
 theorem casimir_spectrum_ordered (g_s R₀ : ℝ) (hg : g_s ≠ 0) (hR₀ : 0 < R₀) :
     electricEnergy g_s R₀ 0 < electricEnergy g_s R₀ (4 / 3) ∧
     electricEnergy g_s R₀ (4 / 3) < electricEnergy g_s R₀ 3 ∧

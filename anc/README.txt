@@ -14,3 +14,4 @@ Included Modules:
 8. MultiBodyEntanglementScattering.lean
 9. CosmologicalVacuumExpansion.lean
 10. LatticeSU3MassGapToy.lean (PREPRINT-2026-GSL-06 / Lattice SU(3) Extension)
+11. OsterwalderSchraderReflection.lean (PREPRINT-2026-GSL-06 / Constructive OS Reflection Extension)
