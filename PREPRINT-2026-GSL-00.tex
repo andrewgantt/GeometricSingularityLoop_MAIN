@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
+
+\title{\textbf{The Cyclical Geometric Singularity Loop (GSL) Research Program: Master Theoretical Synthesis, Formal Verification Architecture, and Repository Index (\texttt{GSL-00}--\texttt{GSL-09})}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026 \\ \small Permanent Archive DOI: \texttt{10.5281/zenodo.25362921}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This master index and synthesis manuscript (\texttt{PREPRINT-2026-GSL-00}) unifies the complete Cyclical Geometric Singularity Loop (GSL) research program spanning nine companion preprints (\texttt{PREPRINT-2026-GSL-01} through \texttt{PREPRINT-2026-GSL-09}), nine machine-verified Lean \texttt{v4.37.0} formalization modules (zero \texttt{sorry} placeholders, zero custom axioms), and all associated GitHub repositories and numerical datasets. Starting from a single nine-stage parametric manifold $(R_{\mathrm{eff}}(u,p), Z_{\mathrm{eff}}(u,p), \Phi_{\mathrm{can}}(u,v,p))$ driven by an odd-harmonic phase clock $p_{\mathrm{driver}}(\omega,t)$, we synthesize the emergence of Abelian $U(1)$ electrodynamics, fourth-order rotational flatness, non-Abelian $SU(2)_L \times U(1)_Y$ chiral symmetry breaking, topological action and flux quantization ($\Phi_0 = h/2e$), $\mathrm{Cl}_{1,3}(\mathbb{R})$ Dirac bispinors with $4\pi$ spin-$1/2$ periodicity, $SU(3)_C$ color triality, singularity-free general relativity, composite entanglement, and UV-finite FLRW cosmology.
+\end{abstract}
+
+\section{Unified Geometric Foundation}
+Every sector of the GSL program derives from a single Compton-scale parametric surface evolving across a periodic loop parameter $p \in [0, 8]$ ($p \equiv p + 8$):
+\begin{align}
+A(p) &= \cos^2\!\left(\frac{\pi p}{4}\right), \qquad B(p) = \sin^2\!\left(\frac{\pi p}{4}\right), \qquad \alpha(p) = \frac{\pi}{2}\sin\!\left(\frac{\pi p}{2}\right), \\
+R_{\mathrm{eff}}(u,p) &= R_0\left[A(p)\sin u + B(p)\frac{u}{\pi}\sin\alpha(p)\right], \\
+Z_{\mathrm{eff}}(u,p) &= R_0\left[A(p)\cos u + B(p)\left(1 - \frac{2u}{\pi}\right)\cos\alpha(p)\right], \\
+\Phi_{\mathrm{can}}(u,v,p) &= v + u\sin(\pi p), \qquad z_{xy}(u,v,p) = R_{\mathrm{eff}}(u,p)e^{i\Phi_{\mathrm{can}}(u,v,p)}.
+\end{align}
+Across all loop phases $p \in \mathbb{R}$, the normalized Planck energy partition is strictly conserved:
+\begin{equation}
+E_{\mathrm{rest}}(p) + E_{\mathrm{kin},z}(p) + E_{\mathrm{rot}}(p) = \cos^2\!\left(\frac{\pi p}{4}\right) + \sin^2\!\left(\frac{\pi p}{4}\right)\cos^2\alpha(p) + \sin^2\!\left(\frac{\pi p}{4}\right)\sin^2\alpha(p) = 1.
+\end{equation}
+
+\section{Master Synthesis Matrix of the Nine Preprints and Lean 4 Modules}
+\begin{table}[h!]
+\centering
+\scriptsize
+\caption{Complete cross-reference of preprints \texttt{GSL-01}--\texttt{GSL-09}, Lean \texttt{v4.37.0} modules, and key formal theorems.}
+\begin{tabular}{p{1.4cm}p{3.4cm}p{3.8cm}p{5.5cm}}
+\toprule
+\textbf{Preprint} & \textbf{Physical Domain} & \textbf{Lean 4 Module} & \textbf{Core Machine-Verified Theorems} \\
+\midrule
+\texttt{GSL-01} & Nine-Stage Manifold Geometry & Core Metric & Induced metric $g_{ij}(u,v,p)$, pinch determinant bound $\det(g) \le R_0^4(1 + \frac{1}{\pi} + \frac{1}{4\pi^2})$, energy conservation. \\
+\texttt{GSL-02} & Abelian $U(1)$ QED & \texttt{QEDExtension.lean} \texttt{TaylorFlatnessExtension.lean} & $U(1)$ covariant derivative equivariance, $E_{\mathrm{rot}}(1+\delta p) = \frac{1}{2} + \frac{\pi}{4}\delta p - \frac{\pi^3}{96}\delta p^3 - \frac{\pi^6}{512}\delta p^4 + O(|\delta p|^5)$. \\
+\texttt{GSL-03} & Electroweak $SU(2)_L \times U(1)_Y$ & \texttt{ElectroweakExtension.lean} & $SU(2)$ doublet norm preservation, matrix gauge covariance, chiral breaking $B(1)=B(3)=1/2$ vs. $B(0)=B(4)=B(8)=0$. \\
+\texttt{GSL-04} & Topological Quantization & \texttt{QuantizedActionFlux.lean} & Winding quantization $n \in \mathbb{Z}$, Bohr--Sommerfeld action $J_\phi = nh$, flux quantum $\Phi_0 = h/(2e)$, symplectic $\omega$ invariance. \\
+\texttt{GSL-05} & Dirac Spinors \& $\mathrm{Cl}_{1,3}(\mathbb{R})$ & \texttt{SpinStatisticsDiracSpinor.lean} & All $16$ Clifford relations $\{\gamma^\mu,\gamma^\nu\} = 2\eta^{\mu\nu}I_4$, $2\pi$ sign flip, $4\pi$ spinor return, Pauli exclusion. \\
+\texttt{GSL-06} & Strong Color $SU(3)_C$ & \texttt{StrongColorSU3Extension.lean} & $\mathbb{Z}_3$ singlet neutrality $1+\omega+\omega^2=0$, balanced $\mathbb{C}^3$ norm, $8$ traceless Gell-Mann $\lambda_a$, $\mathfrak{su}(3)$ brackets. \\
+\texttt{GSL-07} & General Relativity & \texttt{GeneralRelativityCurvature.lean} & Invariant $T^{00}=\rho_0$, Dominant Energy Condition, 4D trace reversal $G=-R$, finite $r=0$ potential \& Kretschmann bound. \\
+\texttt{GSL-08} & Multi-Body Scattering & \texttt{MultiBodyEntanglementScattering.lean} & $\mathbb{C}^2 \otimes \mathbb{C}^2$ norm product, Bell singlet non-separability ($\det = 1/2$), linear-pinch kinetic channel, Compton shift $[0, 2\lambda_C]$. \\
+\texttt{GSL-09} & FLRW Vacuum Cosmology & \texttt{CosmologicalVacuumExpansion.lean} & Odd-harmonic driver $p_{\mathrm{driver}}(0 \to 4 \to 8)$, cosmic acceleration $w < -1/3$, UV-finite $\rho_{\mathrm{vac}}(R_0) = \hbar c/(16\pi^2 R_0^4)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{GitHub Repositories and Archival Data Infrastructure}
+\input{gsl_repo_index.tex}
+
+\section{Dependency Architecture Across Formal Modules}
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.3cm, auto, >=stealth, thick,
+  box/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners, minimum width=3.1cm, minimum height=0.65cm, align=center, font=\scriptsize}]
+  \node[box] (gsl1) {\texttt{GSL-01}: 9-Stage Manifold};
+  \node[box, below left=0.8cm and 1.2cm of gsl1] (gsl2) {\texttt{GSL-02}: $U(1)$ QED \& Taylor};
+  \node[box, below=0.8cm of gsl1] (gsl4) {\texttt{GSL-04}: Action \& $\Phi_0 = h/2e$};
+  \node[box, below right=0.8cm and 1.2cm of gsl1] (gsl3) {\texttt{GSL-03}: $SU(2)_L$ Electroweak};
+  \node[box, below=0.8cm of gsl4] (gsl5) {\texttt{GSL-05}: $\mathrm{Cl}_{1,3}$ Dirac Spinors};
+  \node[box, left=0.6cm of gsl5] (gsl6) {\texttt{GSL-06}: $SU(3)_C$ Color};
+  \node[box, right=0.6cm of gsl5] (gsl7) {\texttt{GSL-07}: GR Singularity Free};
+  \node[box, below left=0.8cm and 0.4cm of gsl5] (gsl8) {\texttt{GSL-08}: Entanglement \& Compton};
+  \node[box, below right=0.8cm and 0.4cm of gsl5] (gsl9) {\texttt{GSL-09}: FLRW Vacuum Cosmology};
+
+  \draw[->] (gsl1) -- (gsl2);
+  \draw[->] (gsl1) -- (gsl4);
+  \draw[->] (gsl1) -- (gsl3);
+  \draw[->] (gsl4) -- (gsl5);
+  \draw[->] (gsl4) -- (gsl6);
+  \draw[->] (gsl4) -- (gsl7);
+  \draw[->] (gsl5) -- (gsl8);
+  \draw[->] (gsl6) -- (gsl8);
+  \draw[->] (gsl7) -- (gsl9);
+  \draw[->] (gsl8) -- (gsl9);
+\end{tikzpicture}
+\caption{Logical and formal verification dependency graph linking \texttt{GSL-01} through \texttt{GSL-09}.}
+\end{figure}
+
+\end{document}
