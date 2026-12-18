@@ -34,3 +34,4 @@
 10. `LatticeSU3MassGapToy.lean` — Finite-volume Wilson plaquette gauge invariance, fundamental $SU(3)$ Casimir spectrum $C_2(\mathbf{3}) = \frac{4}{3}I_3$, and strong-coupling glueball mass gap $\Delta_{\text{gap}} = 3g_s^2 / R_0 > 0$ at Compton lattice spacing $a = R_0$.
 12. `KoteckyPreissClusterExpansion.lean` — Kotecký–Preiss polymer convergence criterion ($\sum_{\gamma' 
 ot\sim \gamma} \|z(\gamma')\|e^{a(\gamma')} \le a(\gamma)$), sub-unity activity suppression ($\|z(\gamma)\| < 1$), and volume-uniform strong-coupling bounds.
+13. `AsymptoticFreedomRGScale.lean` — Pure-glue $SU(3)$ one-loop beta coefficient ($b_0 = 11/(16\pi^2) > 0$), monotonic asymptotic freedom ($g_s^2(a_1) < g_s^2(a_2)$ for $a_1 < a_2$), and dimensional transmutation scale invariance ($\Delta_{	ext{phys}} = c_{	ext{gap}}\Lambda_{	ext{QCD}} > 0$).

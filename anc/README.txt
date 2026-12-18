@@ -16,3 +16,4 @@ Included Modules:
 10. LatticeSU3MassGapToy.lean (PREPRINT-2026-GSL-06 / Lattice SU(3) Extension)
 11. OsterwalderSchraderReflection.lean (PREPRINT-2026-GSL-06 / Constructive OS Reflection Extension)
 12. KoteckyPreissClusterExpansion.lean (PREPRINT-2026-GSL-06 / Kotecký–Preiss Cluster Expansion Extension)
+13. AsymptoticFreedomRGScale.lean (PREPRINT-2026-GSL-10 / Perturbative SU(3) RG Scaling)
