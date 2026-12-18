@@ -1,8 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
 \usepackage{geometry}
 \geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
 
 \title{\textbf{Multi-Body Tensor-Product Entanglement, Linear-Pinch Bosonic Exchange, and Compton Scattering}}
 \author{Andrew Casey Gantt\\Independent Researcher, USA}
@@ -12,10 +13,43 @@
 \maketitle
 
 \begin{abstract}
-We extend single-manifold dynamics to composite multi-particle Hilbert spaces $\mathbb{C}^2 \otimes \mathbb{C}^2$. Formally verified in Lean v4.37.0 (\texttt{MultiBodyEntanglementScattering.lean}), we prove tensor-product norm multiplicativity, non-separability of the antisymmetric Bell singlet state ($\det(\Psi_{\mathrm{singlet}}) = 1/2 \neq 0$), and exact Compton wavelength shift bounds $0 \le \Delta\lambda(\theta) \le 2\lambda_C$.
+We extend single-manifold dynamics to composite multi-particle Hilbert spaces $\mathbb{C}^2 \otimes \mathbb{C}^2$. Formally verified in Lean v4.37.0 (\texttt{MultiBodyEntanglementScattering.lean}), we prove tensor-product norm multiplicativity $\|\Psi_1 \otimes \Psi_2\|^2 = \|\Psi_1\|^2\|\Psi_2\|^2$, non-separability of the antisymmetric Bell singlet state ($\det(\Psi_{\mathrm{singlet}}) = 1/2 \neq 0$), pure longitudinal kinetic channeling at linear-pinch milestones $p \in \{2,6\}$, and exact Compton wavelength shift bounds $0 \le \Delta\lambda(\theta) \le 2\lambda_C$.
 \end{abstract}
 
-\section{Entanglement Non-Separability and Compton Scattering}
-Theorem \texttt{bell\_singlet\_non\_separable} proves that the antisymmetric Bell singlet cannot be factored into any separable product $\Phi_A \otimes \Phi_B$. Theorems \texttt{compton\_shift\_nonneg} through \texttt{compton\_shift\_pi} establish $0 \le \Delta\lambda(\theta) = \frac{h}{mc}(1-\cos\theta) \le \frac{2h}{mc}$.
+\section{Composite Hilbert Space and Bell Singlet Non-Separability}
+For two manifold states $\Psi_1, \Psi_2 \in \mathbb{C}^2$, theorem \texttt{tensor\_prod\_normSq} proves $\|\Psi_1 \otimes \Psi_2\|^2 = \|\Psi_1\|^2\|\Psi_2\|^2$. Defining the entanglement determinant $\det(\Phi) = \Phi_{uu}\Phi_{dd} - \Phi_{ud}\Phi_{du}$, \texttt{separable\_state\_det\_zero} proves $\det(\Phi_A \otimes \Phi_B) = 0$ for every unentangled state. For the antisymmetric Bell singlet $\Psi_{\mathrm{singlet}} = \frac{1}{\sqrt{2}}(|01\rangle - |10\rangle)$, \texttt{bell\_singlet\_non\_separable} proves $\det(\Psi_{\mathrm{singlet}}) = 1/2 \neq 0$, establishing non-factorizable entanglement.
+
+\section{Linear-Pinch Exchange ($p \in \{2,6\}$) and Compton Shift}
+At linear-pinch milestones $p \in \{2,6\}$, \texttt{linear\_pinch\_pure\_kinetic} proves $E_{\mathrm{rest}}(p) = 0$, $E_{\mathrm{rot}}(p) = 0$, and $E_{\mathrm{kin},z}(p) = 1$. Theorems \texttt{compton\_shift\_nonneg} through \texttt{compton\_shift\_pi} bound the scattered wavelength shift $\Delta\lambda(\theta) = \lambda_C(1 - \cos\theta)$ within $0 \le \Delta\lambda(\theta) \le 2\lambda_C$.
+
+\section{Compton Scattering Angle Table and Shift Curve}
+\begin{table}[h!]
+\centering
+\caption{Normalized Compton wavelength shift $\Delta\lambda(\theta)/\lambda_C$ across scattering angles $\theta$.}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Angle $\theta$} & $\cos\theta$ & $\Delta\lambda(\theta)/\lambda_C = 1 - \cos\theta$ & \textbf{Shift $\Delta\lambda$ (pm, electron)} & \textbf{Regime} \\
+\midrule
+$0^\circ$ ($0$) & $+1.0000$ & $0.0000$ & $0.0000$ & Forward elastic \\
+$60^\circ$ ($\pi/3$) & $+0.5000$ & $0.5000$ & $1.2132$ & Oblique scatter \\
+$90^\circ$ ($\pi/2$) & $0.0000$ & $1.0000$ & $2.4263$ & Orthogonal ($1\,\lambda_C$) \\
+$120^\circ$ ($2\pi/3$) & $-0.5000$ & $1.5000$ & $3.6395$ & Backward oblique \\
+$180^\circ$ ($\pi$) & $-1.0000$ & $2.0000$ & $4.8526$ & Full backscatter ($2\,\lambda_C$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->] (-0.2,0) -- (6.6,0) node[right] {$\theta$ (rad)};
+  \draw[->] (0,-0.2) -- (0,2.4) node[above] {$\Delta\lambda(\theta) / \lambda_C$};
+  \draw[domain=0:6.283,smooth,variable=\x,blue,very thick] plot ({\x},{1 - cos(deg(\x))});
+  \fill[red] (0,0) circle (2pt) node[above right] {\small $0$};
+  \fill[red] (3.1416,2) circle (2.2pt) node[above] {\small $\pi: 2\lambda_C$};
+  \fill[red] (6.2832,0) circle (2pt) node[above right] {\small $2\pi: 0$};
+\end{tikzpicture}
+\caption{Exact Compton wavelength shift $\Delta\lambda(\theta)/\lambda_C = 1 - \cos\theta$ bounded in $[0, 2\lambda_C]$.}
+\end{figure}
 
 \end{document}

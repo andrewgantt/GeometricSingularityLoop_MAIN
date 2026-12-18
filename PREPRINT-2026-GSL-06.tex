@@ -1,8 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
 \usepackage{geometry}
 \geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
 
 \title{\textbf{Strong Color $SU(3)_C$ Triality, $\mathbb{Z}_3$ Singlet Confinement, and Gell-Mann Lie Algebra on the Nine-Stage Manifold}}
 \author{Andrew Casey Gantt\\Independent Researcher, USA}
@@ -12,13 +13,47 @@
 \maketitle
 
 \begin{abstract}
-We formulate the strong nuclear interaction $SU(3)_C$ within the nine-stage geometric framework by mapping the manifold envelopes into a balanced three-component color triplet $\Psi_{\mathrm{bal}} \in \mathbb{C}^3$ indexed by the cube roots of unity $(1, \omega, \omega^2)$ with $\omega = e^{i2\pi/3}$. All theorems are formally verified in Lean v4.37.0 (\texttt{StrongColorSU3Extension.lean}).
+We formulate the strong nuclear interaction $SU(3)_C$ within the nine-stage geometric framework by mapping the manifold envelopes into a balanced three-component color triplet $\Psi_{\mathrm{bal}} \in \mathbb{C}^3$ indexed by the cube roots of unity $(1, \omega, \omega^2)$ with $\omega = e^{i2\pi/3}$. Using Lean v4.37.0 (\texttt{StrongColorSU3Extension.lean}), we prove exact $\mathbb{Z}_3$ color-singlet neutrality $1 + \omega + \omega^2 = 0$, radius-squared conservation, tracelessness and commutation brackets of all eight Gell-Mann generators $\lambda_1 \dots \lambda_8$, and non-Abelian gluon covariant derivative equivariance.
 \end{abstract}
 
-\section{$\mathbb{Z}_3$ Color-Singlet Neutrality and Triplet Norm}
-Theorem \texttt{z3\_color\_singlet\_neutrality} proves $1 + \omega + \omega^2 = 0$, enforcing exact phase cancellation for color-neutral hadronic singlets. Theorem \texttt{balanced\_triplet\_normSq\_eq\_radiusSq} confirms $\|\Psi_{\mathrm{bal}}\|^2 = R_{\mathrm{eff}}(u,p)^2 + Z_{\mathrm{eff}}(u,p)^2$.
+\section{$\mathbb{Z}_3$ Color Triality and Balanced Triplet Norm}
+Defining $\omega = e^{i2\pi/3}$, we factor $\omega^3 - 1 = (\omega - 1)(1 + \omega + \omega^2) = 0$. Since $\operatorname{Im}(\omega) = \sin(2\pi/3) = \sqrt{3}/2 > 0$, $\omega \neq 1$, proving $1 + \omega + \omega^2 = 0$ (\texttt{z3\_color\_singlet\_neutrality}). Defining the balanced triplet
+\begin{equation}
+\Psi_{\mathrm{bal}}(u,v,p) = \begin{pmatrix} \frac{1}{\sqrt{2}}R_{\mathrm{eff}}(u,p)e^{i\Phi_{\mathrm{can}}} \\ \frac{1}{\sqrt{2}}R_{\mathrm{eff}}(u,p)e^{i(\Phi_{\mathrm{can}} + 2\pi/3)} \\ Z_{\mathrm{eff}}(u,p)e^{i(\Phi_{\mathrm{can}} + 4\pi/3)} \end{pmatrix} \in \mathbb{C}^3,
+\end{equation}
+theorem \texttt{balanced\_triplet\_normSq\_eq\_radiusSq} proves $\|\Psi_{\mathrm{bal}}\|^2 = \frac{1}{2}R_{\mathrm{eff}}^2 + \frac{1}{2}R_{\mathrm{eff}}^2 + Z_{\mathrm{eff}}^2 = R_{\mathrm{eff}}^2 + Z_{\mathrm{eff}}^2$.
 
-\section{Gell-Mann Lie Algebra and Gluon Gauge Covariance}
-Constructing all eight $3 \times 3$ Gell-Mann matrices $\lambda_1, \dots, \lambda_8$, theorem \texttt{gellMann\_traceless} proves $\mathrm{Tr}(\lambda_a) = 0$, \texttt{su3\_commutators} verifies the $\mathfrak{su}(3)$ commutation brackets including $[\lambda_4, \lambda_5] = i(\lambda_3 + \sqrt{3}\lambda_8)$, and \texttt{su3\_covDeriv\_equivariance} proves non-Abelian gluon covariant derivative equivariance $D'_\mu(U\Psi_c) = U(D_\mu\Psi_c)$.
+\section{Gell-Mann Lie Algebra $\mathfrak{su}(3)$ and Gluon Covariance}
+Theorem \texttt{gellMann\_traceless} proves $\mathrm{Tr}(\lambda_a) = 0$ for all $a \in \{1,\dots,8\}$. Theorem \texttt{su3\_commutators} verifies $[\lambda_1,\lambda_2] = 2i\lambda_3$, $[\lambda_2,\lambda_3] = 2i\lambda_1$, $[\lambda_3,\lambda_1] = 2i\lambda_2$, and $[\lambda_4,\lambda_5] = i(\lambda_3 + \sqrt{3}\lambda_8)$. Theorem \texttt{su3\_covDeriv\_equivariance} establishes $D'_\mu(U\Psi_c) = U(D_\mu\Psi_c)$.
+
+\section{Color Channel Table and $\mathbb{Z}_3$ Singlet Vector Sum}
+\begin{table}[h!]
+\centering
+\caption{Three-component color triplet channels and $\mathbb{Z}_3$ root phases.}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Color Channel} & \textbf{Phase Offset} & \textbf{Root Factor} & \textbf{Real Part} & \textbf{Imaginary Part} \\
+\midrule
+Red ($R$) & $0$ & $1$ & $+1.0000$ & $0.0000$ \\
+Green ($G$) & $2\pi/3$ & $\omega = e^{i2\pi/3}$ & $-0.5000$ & $+\sqrt{3}/2 \approx +0.8660$ \\
+Blue ($B$) & $4\pi/3$ & $\omega^2 = e^{i4\pi/3}$ & $-0.5000$ & $-\sqrt{3}/2 \approx -0.8660$ \\
+\midrule
+\textbf{Singlet Sum} & — & $1 + \omega + \omega^2$ & $0.0000$ & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[->] (-1.3,0) -- (1.4,0) node[right] {$\operatorname{Re}$};
+  \draw[->] (0,-1.2) -- (0,1.2) node[above] {$\operatorname{Im}$};
+  \draw[dashed,gray] (0,0) circle (1);
+  \draw[->,red,very thick] (0,0) -- (1,0) node[above right] {\small $1$ ($R$)};
+  \draw[->,green!60!black,very thick] (0,0) -- (-0.5,0.866) node[above left] {\small $\omega$ ($G$)};
+  \draw[->,blue,very thick] (0,0) -- (-0.5,-0.866) node[below left] {\small $\omega^2$ ($B$)};
+\end{tikzpicture}
+\caption{Exact $\mathbb{Z}_3$ cube-root vector cancellation $1 + \omega + \omega^2 = 0$ enforcing color-singlet confinement.}
+\end{figure}
 
 \end{document}

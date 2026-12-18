@@ -1,8 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
 \usepackage{geometry}
 \geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
 
 \title{\textbf{Topological Action Quantization, Superconducting Magnetic Flux Quanta, and Symplectic Invariance on the Nine-Stage Manifold}}
 \author{Andrew Casey Gantt\\Independent Researcher, USA}
@@ -12,17 +13,59 @@
 \maketitle
 
 \begin{abstract}
-We derive Planck action quantization $J_\phi = nh$, integer topological winding numbers $n \in \mathbb{Z}$, and the superconducting magnetic flux quantum $\Phi_0 = h/(2e)$ directly from single-valuedness of the horizontal Euler fiber $z_{xy}(u,v,p)$ across the nine-stage geometric manifold. All results are machine-verified in Lean v4.37.0 (\texttt{QuantizedActionFlux.lean}) alongside unimodular symplectic 2-form invariance $\omega = dp \wedge dq$.
+We derive Planck action quantization $J_\phi = nh$, integer topological winding numbers $n \in \mathbb{Z}$, and the superconducting magnetic flux quantum $\Phi_0 = h/(2e)$ directly from single-valuedness of the horizontal Euler fiber $z_{xy}(u,v,p)$ across the nine-stage geometric manifold. We further establish unimodular symplectic 2-form invariance $\omega = dp \wedge dq$. All theorems are formally verified in Lean v4.37.0 (\texttt{QuantizedActionFlux.lean}) with zero \texttt{sorry} placeholders.
 \end{abstract}
 
-\section{Integer Winding and Bohr--Sommerfeld Quantization}
-By \texttt{zxy\_periodic\_two\_pi}, $z_{xy}(u, v + 2\pi, p) = z_{xy}(u,v,p)$ holds globally. Theorem \texttt{integer\_winding\_quantization} proves that a closed-loop phase accumulation $\Delta\Phi$ satisfies $e^{i\Delta\Phi} = 1$ if and only if $\Delta\Phi = 2\pi n$ for $n \in \mathbb{Z}$. Consequently, \texttt{bohr\_sommerfeld\_action\_quantized} establishes $J_\phi = \hbar \Delta\Phi = n h$ with $h = 2\pi\hbar$.
-
-\section{Topological Magnetic Flux Quantum}
-Coupling the gauge-invariant circulation condition $\exp\left(i\left[2\pi m + \frac{2e}{\hbar}\Phi_B\right]\right) = 1$ for paired charge $q = 2e$, theorem \texttt{magnetic\_flux\_quantized} proves
+\section{Euler Fiber Single-Valuedness and Integer Winding Quantization}
+The horizontal complex fiber $z_{xy}(u,v,p) = R_{\mathrm{eff}}(u,p) e^{i\Phi_{\mathrm{can}}(u,v,p)}$ with $\Phi_{\mathrm{can}}(u,v,p) = v + u\sin(\pi p)$ satisfies global azimuthal periodicity (\texttt{zxy\_periodic\_two\_pi}):
 \begin{equation}
-\Phi_B = k \Phi_0, \qquad \Phi_0 = \frac{h}{2e}, \quad k \in \mathbb{Z}.
+z_{xy}(u, v + 2\pi, p) = R_{\mathrm{eff}}(u,p) e^{i(\Phi_{\mathrm{can}}(u,v,p) + 2\pi)} = z_{xy}(u,v,p) e^{i2\pi} = z_{xy}(u,v,p).
 \end{equation}
-Furthermore, \texttt{symplectic\_form\_invariant} proves that all unimodular canonical maps ($\det S = 1$) preserve the phase-space area 2-form $\omega(v_1, v_2) = dp_1 dq_2 - dq_1 dp_2$.
+
+\begin{theorem}[Integer Winding & Bohr--Sommerfeld Quantization — \texttt{integer\_winding\_quantization}]
+A closed-loop phase accumulation $\Delta\Phi \in \mathbb{R}$ preserves fiber single-valuedness $e^{i\Delta\Phi} = 1$ if and only if $\Delta\Phi = 2\pi n$ for $n \in \mathbb{Z}$. Consequently, the canonical action $J_\phi = \hbar\Delta\Phi$ satisfies $J_\phi = n h$ where $h = 2\pi\hbar$.
+\end{theorem}
+
+\section{Topological Magnetic Flux Quantum $\Phi_0 = h/(2e)$}
+Under minimal electromagnetic coupling, gauge-invariant single-valuedness around a closed loop enclosing magnetic flux $\Phi_B$ for paired charge $q = 2e$ requires $\exp\left(i\left[2\pi m + \frac{2e}{\hbar}\Phi_B\right]\right) = 1$ ($m \in \mathbb{Z}$). Setting the total phase equal to $2\pi n$ ($n \in \mathbb{Z}$) yields (\texttt{magnetic\_flux\_quantized}):
+\begin{equation}
+\frac{2e}{\hbar}\Phi_B = 2\pi(n - m) \implies \Phi_B = k\left(\frac{2\pi\hbar}{2e}\right) = k\Phi_0, \qquad \Phi_0 = \frac{h}{2e} \approx 2.067833848 \times 10^{-15}\ \mathrm{Wb}.
+\end{equation}
+For any unimodular canonical transformation $(p',q') = S(p,q)$ with $\det S = ad - bc = 1$, \texttt{symplectic\_form\_invariant} proves $\omega(Sv_1, Sv_2) = (ad - bc)(p_1 q_2 - q_1 p_2) = \omega(v_1, v_2)$.
+
+\section{Numerical Quantization Table and Flux Step Function}
+\begin{table}[h!]
+\centering
+\caption{Quantized azimuthal phase, canonical action $J_\phi$, and enclosed magnetic flux $\Phi_B$.}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Winding $k$} & $\Delta\Phi_{\mathrm{tot}}$ (rad) & \textbf{Action $J_\phi$} & \textbf{Flux $\Phi_B / \Phi_0$} & \textbf{Physical Flux ($\times 10^{-15}$ Wb)} \\
+\midrule
+$0$ & $0$ & $0$ & $0$ & $0.000000$ \\
+$1$ & $2\pi$ & $1h$ & $1$ & $2.067834$ \\
+$2$ & $4\pi$ & $2h$ & $2$ & $4.135668$ \\
+$3$ & $6\pi$ & $3h$ & $3$ & $6.203502$ \\
+$4$ & $8\pi$ & $4h$ & $4$ & $8.271335$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[->] (-0.3,0) -- (5.2,0) node[right] {$\Phi_{\mathrm{ext}} / \Phi_0$};
+  \draw[->] (0,-0.2) -- (0,2.5) node[above] {$\Phi_B / \Phi_0$};
+  \foreach \k in {0,1,2,3,4} {
+    \draw[blue,very thick] (\k,{0.5*\k}) -- ({\k+1},{0.5*\k});
+    \draw[dashed,gray] ({\k+1},{0.5*\k}) -- ({\k+1},{0.5*(\k+1)});
+    \node[below] at ({\k+0.5},0) {\small $\k$};
+  }
+  \node[left] at (0,0.5) {\small $1$};
+  \node[left] at (0,1.0) {\small $2$};
+  \node[left] at (0,1.5) {\small $3$};
+  \node[left] at (0,2.0) {\small $4$};
+\end{tikzpicture}
+\caption{Topological quantization of enclosed magnetic flux $\Phi_B = k\Phi_0$ enforced by single-valuedness of the nine-stage Euler fiber.}
+\end{figure}
 
 \end{document}

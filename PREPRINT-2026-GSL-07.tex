@@ -1,8 +1,9 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
 \usepackage{geometry}
 \geometry{margin=1in}
+\newtheorem{theorem}{Theorem}[section]
 
 \title{\textbf{General Relativistic Curvature, Dominant Energy Condition, and Compton-Scale Singularity Avoidance}}
 \author{Andrew Casey Gantt\\Independent Researcher, USA}
@@ -16,9 +17,46 @@ We couple the conserved Planck energy partition of the nine-stage manifold to 4D
 \end{abstract}
 
 \section{Manifold Stress-Energy Tensor and Dominant Energy Condition}
-Defining $T^{\mu\nu}_{\mathrm{manifold}} = \mathrm{diag}(\rho_0(E_{\mathrm{rest}}+E_{\mathrm{kin},z}+E_{\mathrm{rot}}), \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{kin},z})$, theorems \texttt{stress\_energy\_density\_invariant} and \texttt{dominant\_energy\_condition} prove $T^{00} = \rho_0$ and $0 \le P_i \le T^{00}$ globally.
+Using the exact energy partition $E_{\mathrm{rest}}(p) + E_{\mathrm{kin},z}(p) + E_{\mathrm{rot}}(p) = 1$, we define the rest-frame manifold stress-energy tensor $T^{\mu\nu} = \mathrm{diag}(\rho_0(E_{\mathrm{rest}} + E_{\mathrm{kin},z} + E_{\mathrm{rot}}), \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{kin},z})$.
 
-\section{Singularity Avoidance at $r = 0$}
-Regularizing radial curvature at the Compton manifold radius $R_0 = \hbar/(mc) > 0$, theorems \texttt{core\_potential\_finite\_at\_origin} and \texttt{kretschmann\_curvature\_bounded} prove $\Phi_{\mathrm{grav}}(0) = -GM/R_0$ and $0 \le K_{\mathrm{reg}}(r) \le 48 G^2 M^2 / R_0^6$ for all $r \in \mathbb{R}$.
+\begin{theorem}[Energy Conservation & Dominant Energy Condition — \texttt{dominant\_energy\_condition}]
+For all $p \in \mathbb{R}$ and $\rho_0 \ge 0$, $T^{00}(p) = \rho_0$ and all directional pressures satisfy $0 \le P_i(p) \le T^{00}(p)$.
+\end{theorem}
+Contracting $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu}$ with $g^{\mu\nu}$ in $D=4$ ($g^{\mu\nu}g_{\mu\nu} = 4$) yields $G = R - \frac{1}{2}R(4) = -R$ (\texttt{einstein\_trace\_reversal\_4d}).
+
+\section{Compton Regularization and Singularity Avoidance at $r = 0$}
+Because the nine-stage manifold maintains a non-zero Compton core radius $R_0 = \hbar/(mc) > 0$, the gravitational potential $\Phi_{\mathrm{grav}}(r) = -GM / \sqrt{r^2 + R_0^2}$ and Kretschmann invariant $K_{\mathrm{reg}}(r) = 48 G^2 M^2 / (r^2 + R_0^2)^3$ remain strictly bounded everywhere (\texttt{core\_potential\_finite\_at\_origin}, \texttt{kretschmann\_curvature\_bounded}):
+\begin{equation}
+\Phi_{\mathrm{grav}}(0) = -\frac{GM}{R_0}, \qquad 0 \le K_{\mathrm{reg}}(r) \le \frac{48 G^2 M^2}{R_0^6} \quad \forall r \in \mathbb{R}.
+\end{equation}
+
+\section{Radial Potential & Curvature Comparison Table}
+\begin{table}[h!]
+\centering
+\caption{Comparison of classical point-mass vs. Compton-regularized potential and Kretschmann scalar.}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Radius $r / R_0$} & $|\Phi_{\mathrm{class}}| / (GM/R_0)$ & $|\Phi_{\mathrm{reg}}| / (GM/R_0)$ & $K_{\mathrm{class}} / (48G^2M^2/R_0^6)$ & $K_{\mathrm{reg}} / (48G^2M^2/R_0^6)$ \\
+\midrule
+$2.00$ & $0.5000$ & $0.4472$ & $0.0156$ & $0.0080$ \\
+$1.00$ & $1.0000$ & $0.7071$ & $1.0000$ & $0.1250$ \\
+$0.50$ & $2.0000$ & $0.8944$ & $64.0000$ & $0.5120$ \\
+$0.10$ & $10.0000$ & $0.9950$ & $10^6$ & $0.9706$ \\
+$0.00$ & $\infty$ (Singular) & $1.0000$ (Finite) & $\infty$ (Singular) & $1.0000$ (Finite) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (0,0) -- (5.2,0) node[right] {$r / R_0$};
+  \draw[->] (0,0) -- (0,2.6) node[above] {$|\Phi| / (GM/R_0)$};
+  \draw[domain=0.42:5.0,smooth,variable=\x,red,thick,dashed] plot ({\x},{1/\x}) node[right] {\small Classical $1/r$};
+  \draw[domain=0:5.0,smooth,variable=\x,blue,very thick] plot ({\x},{1/sqrt(\x*\x + 1)}) node[below right] {\small Regularized $(r^2+R_0^2)^{-1/2}$};
+  \fill[blue] (0,1) circle (2.2pt) node[left] {\small $1.0$};
+\end{tikzpicture}
+\caption{Elimination of the $r \to 0$ gravitational singularity via Compton-radius regularization.}
+\end{figure}
 
 \end{document}
