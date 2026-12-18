@@ -1,0 +1,21 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{Multi-Body Tensor-Product Entanglement, Linear-Pinch Bosonic Exchange, and Compton Scattering}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend single-manifold dynamics to composite multi-particle Hilbert spaces $\mathbb{C}^2 \otimes \mathbb{C}^2$. Formally verified in Lean v4.37.0 (\texttt{MultiBodyEntanglementScattering.lean}), we prove tensor-product norm multiplicativity, non-separability of the antisymmetric Bell singlet state ($\det(\Psi_{\mathrm{singlet}}) = 1/2 \neq 0$), and exact Compton wavelength shift bounds $0 \le \Delta\lambda(\theta) \le 2\lambda_C$.
+\end{abstract}
+
+\section{Entanglement Non-Separability and Compton Scattering}
+Theorem \texttt{bell\_singlet\_non\_separable} proves that the antisymmetric Bell singlet cannot be factored into any separable product $\Phi_A \otimes \Phi_B$. Theorems \texttt{compton\_shift\_nonneg} through \texttt{compton\_shift\_pi} establish $0 \le \Delta\lambda(\theta) = \frac{h}{mc}(1-\cos\theta) \le \frac{2h}{mc}$.
+
+\end{document}

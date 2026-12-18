@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{Strong Color $SU(3)_C$ Triality, $\mathbb{Z}_3$ Singlet Confinement, and Gell-Mann Lie Algebra on the Nine-Stage Manifold}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formulate the strong nuclear interaction $SU(3)_C$ within the nine-stage geometric framework by mapping the manifold envelopes into a balanced three-component color triplet $\Psi_{\mathrm{bal}} \in \mathbb{C}^3$ indexed by the cube roots of unity $(1, \omega, \omega^2)$ with $\omega = e^{i2\pi/3}$. All theorems are formally verified in Lean v4.37.0 (\texttt{StrongColorSU3Extension.lean}).
+\end{abstract}
+
+\section{$\mathbb{Z}_3$ Color-Singlet Neutrality and Triplet Norm}
+Theorem \texttt{z3\_color\_singlet\_neutrality} proves $1 + \omega + \omega^2 = 0$, enforcing exact phase cancellation for color-neutral hadronic singlets. Theorem \texttt{balanced\_triplet\_normSq\_eq\_radiusSq} confirms $\|\Psi_{\mathrm{bal}}\|^2 = R_{\mathrm{eff}}(u,p)^2 + Z_{\mathrm{eff}}(u,p)^2$.
+
+\section{Gell-Mann Lie Algebra and Gluon Gauge Covariance}
+Constructing all eight $3 \times 3$ Gell-Mann matrices $\lambda_1, \dots, \lambda_8$, theorem \texttt{gellMann\_traceless} proves $\mathrm{Tr}(\lambda_a) = 0$, \texttt{su3\_commutators} verifies the $\mathfrak{su}(3)$ commutation brackets including $[\lambda_4, \lambda_5] = i(\lambda_3 + \sqrt{3}\lambda_8)$, and \texttt{su3\_covDeriv\_equivariance} proves non-Abelian gluon covariant derivative equivariance $D'_\mu(U\Psi_c) = U(D_\mu\Psi_c)$.
+
+\end{document}

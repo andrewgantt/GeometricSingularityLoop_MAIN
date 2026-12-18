@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{General Relativistic Curvature, Dominant Energy Condition, and Compton-Scale Singularity Avoidance}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We couple the conserved Planck energy partition of the nine-stage manifold to 4D general relativity. Using Lean v4.37.0 (\texttt{GeneralRelativityCurvature.lean}), we prove invariant $T^{00} = \rho_0$ energy density, satisfaction of the Dominant Energy Condition across all stages $p \in \mathbb{R}$, the 4D Einstein trace-reversal identity $G = -R$, and finite core gravitational potential and Kretschmann curvature at $r = 0$.
+\end{abstract}
+
+\section{Manifold Stress-Energy Tensor and Dominant Energy Condition}
+Defining $T^{\mu\nu}_{\mathrm{manifold}} = \mathrm{diag}(\rho_0(E_{\mathrm{rest}}+E_{\mathrm{kin},z}+E_{\mathrm{rot}}), \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{rot}}/2, \rho_0 E_{\mathrm{kin},z})$, theorems \texttt{stress\_energy\_density\_invariant} and \texttt{dominant\_energy\_condition} prove $T^{00} = \rho_0$ and $0 \le P_i \le T^{00}$ globally.
+
+\section{Singularity Avoidance at $r = 0$}
+Regularizing radial curvature at the Compton manifold radius $R_0 = \hbar/(mc) > 0$, theorems \texttt{core\_potential\_finite\_at\_origin} and \texttt{kretschmann\_curvature\_bounded} prove $\Phi_{\mathrm{grav}}(0) = -GM/R_0$ and $0 \le K_{\mathrm{reg}}(r) \le 48 G^2 M^2 / R_0^6$ for all $r \in \mathbb{R}$.
+
+\end{document}

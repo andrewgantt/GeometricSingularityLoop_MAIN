@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{Clifford Algebra $\mathrm{Cl}_{1,3}(\mathbb{R})$, Four-Component Dirac Bispinors, and $4\pi$ Spinor Periodicity on the Cyclical Manifold}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We lift the nine-stage geometric manifold into a four-component Dirac bispinor $\Psi_D(u,v,p) \in \mathbb{C}^4$ carrying half-angle azimuthal phase $\Phi_{\mathrm{can}}(u,v,p)/2$. Using Lean v4.37.0 (\texttt{SpinStatisticsDiracSpinor.lean}), we machine-verify the chiral $\mathrm{Cl}_{1,3}(\mathbb{R})$ anticommutation relations $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}I_4$, exact $2\pi$ fermionic sign reversal $\Psi_D(u,v+2\pi,p) = -\Psi_D(u,v,p)$, $4\pi$ rotational periodicity, and antisymmetric Pauli exclusion.
+\end{abstract}
+
+\section{Dirac Bispinor Lift and Spin-1/2 Double Cover}
+Defining $\Psi_D(u,v,p) = \frac{1}{\sqrt{2}}(R_{\mathrm{eff}}e^{i\Phi_{\mathrm{can}}/2}, Z_{\mathrm{eff}}e^{-i\Phi_{\mathrm{can}}/2}, R_{\mathrm{eff}}e^{i\Phi_{\mathrm{can}}/2}, Z_{\mathrm{eff}}e^{-i\Phi_{\mathrm{can}}/2})^T$, theorem \texttt{bispinor\_normSq\_eq\_radiusSq} proves $\|\Psi_D\|^2 = R_{\mathrm{eff}}^2 + Z_{\mathrm{eff}}^2$. Theorems \texttt{spinor\_two\_pi\_sign\_flip} and \texttt{spinor\_four\_pi\_periodic} establish $\Psi_D(v + 2\pi) = -\Psi_D(v)$ and $\Psi_D(v + 4\pi) = \Psi_D(v)$.
+
+\section{Clifford Algebra $\mathrm{Cl}_{1,3}(\mathbb{R})$ and Pauli Exclusion}
+Theorem \texttt{clifford\_anticommutator} verifies $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}I_4$ across all $16$ index pairs $\mu,\nu \in \{0,1,2,3\}$ in Minkowski signature $(+,-,-,-)$, while \texttt{pauli\_exclusion\_vanishes} proves identical antisymmetrized bispinor states vanish identically.
+
+\end{document}

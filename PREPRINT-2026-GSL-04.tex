@@ -1,0 +1,28 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\title{\textbf{Topological Action Quantization, Superconducting Magnetic Flux Quanta, and Symplectic Invariance on the Nine-Stage Manifold}}
+\author{Andrew Casey Gantt\\Independent Researcher, USA}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We derive Planck action quantization $J_\phi = nh$, integer topological winding numbers $n \in \mathbb{Z}$, and the superconducting magnetic flux quantum $\Phi_0 = h/(2e)$ directly from single-valuedness of the horizontal Euler fiber $z_{xy}(u,v,p)$ across the nine-stage geometric manifold. All results are machine-verified in Lean v4.37.0 (\texttt{QuantizedActionFlux.lean}) alongside unimodular symplectic 2-form invariance $\omega = dp \wedge dq$.
+\end{abstract}
+
+\section{Integer Winding and Bohr--Sommerfeld Quantization}
+By \texttt{zxy\_periodic\_two\_pi}, $z_{xy}(u, v + 2\pi, p) = z_{xy}(u,v,p)$ holds globally. Theorem \texttt{integer\_winding\_quantization} proves that a closed-loop phase accumulation $\Delta\Phi$ satisfies $e^{i\Delta\Phi} = 1$ if and only if $\Delta\Phi = 2\pi n$ for $n \in \mathbb{Z}$. Consequently, \texttt{bohr\_sommerfeld\_action\_quantized} establishes $J_\phi = \hbar \Delta\Phi = n h$ with $h = 2\pi\hbar$.
+
+\section{Topological Magnetic Flux Quantum}
+Coupling the gauge-invariant circulation condition $\exp\left(i\left[2\pi m + \frac{2e}{\hbar}\Phi_B\right]\right) = 1$ for paired charge $q = 2e$, theorem \texttt{magnetic\_flux\_quantized} proves
+\begin{equation}
+\Phi_B = k \Phi_0, \qquad \Phi_0 = \frac{h}{2e}, \quad k \in \mathbb{Z}.
+\end{equation}
+Furthermore, \texttt{symplectic\_form\_invariant} proves that all unimodular canonical maps ($\det S = 1$) preserve the phase-space area 2-form $\omega(v_1, v_2) = dp_1 dq_2 - dq_1 dp_2$.
+
+\end{document}
