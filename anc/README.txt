@@ -27,3 +27,4 @@ Included Modules:
 21. TwoLinkRGDecimationToy.lean (PREPRINT-2026-GSL-10 / 2-Link RG Decimation Toy Model)
 22. FourDPlaquetteBianchiToy.lean (PREPRINT-2026-GSL-10 / 4D 6-Plaquette Bianchi Toy Model)
 23. LatticeBianchiIdentity3Cube.lean (PREPRINT-2026-GSL-10 / Exact 3-Cube Non-Abelian Bianchi Identity)
+24. CenterVortexZ3PlaquetteBound.lean (PREPRINT-2026-GSL-10 / Z₃ Center-Vortex Plaquette Bound)
