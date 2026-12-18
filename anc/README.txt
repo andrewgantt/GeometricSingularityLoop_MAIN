@@ -21,3 +21,4 @@ Included Modules:
 15. RGTransferMatrixGap.lean (PREPRINT-2026-GSL-10 / Transfer-Matrix RG Spectral Stability)
 16. RGRemainderContraction.lean (PREPRINT-2026-GSL-10 / Geometric RG Remainder Contraction)
 17. ContinuumSchwingerSO4.lean (PREPRINT-2026-GSL-10 / Continuum Schwinger & SO(4) Restoration)
+18. OSReconstructionWightman.lean (PREPRINT-2026-GSL-10 / OS Reconstruction & Non-Triviality)
