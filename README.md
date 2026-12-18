@@ -45,3 +45,4 @@ eq 0$).
 20. `ConnectedFourPointNonTriviality.lean` — Ursell connected 4-point cumulant ($S_4^c = S_4 - 3S_2^2$), compact group excess-kurtosis bound ($S_4^c < 0$), and continuum persistence of interacting non-triviality ($|S_4^{c,\infty}| \ge c_{	ext{int}} > 0$).
 21. `TwoLinkRGDecimationToy.lean` — Discrete 2-link Migdal–Kadanoff RG decimation flow ($c_{k+1} = c_k^2 \le q c_k$) and numerical crossover benchmark ($c_0 = q = 1/4, \Delta_0 = 1/2 \implies \Delta_\infty \ge 1/6 > 0$).
 22. `FourDPlaquetteBianchiToy.lean` — 4D hypercubic 6-plaquette incidence ($2(D-1) = 6$), transverse Bianchi-perturbed RG decimation ($c^2 + \delta_{	ext{4D}} \le (q_0 + ta_{	ext{Bianchi}})c$), and 4D numerical contraction benchmark.
+23. `LatticeBianchiIdentity3Cube.lean` — Exact non-Abelian 3-cube lattice Bianchi identity ($P_1 P_2 P_3 P_4 P_5 P_6 = I_3$) across all 12 directed edges and 6 oriented faces.

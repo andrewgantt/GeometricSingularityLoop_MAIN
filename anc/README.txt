@@ -26,3 +26,4 @@ Included Modules:
 20. ConnectedFourPointNonTriviality.lean (PREPRINT-2026-GSL-10 / Connected 4-Point Cumulant Non-Triviality)
 21. TwoLinkRGDecimationToy.lean (PREPRINT-2026-GSL-10 / 2-Link RG Decimation Toy Model)
 22. FourDPlaquetteBianchiToy.lean (PREPRINT-2026-GSL-10 / 4D 6-Plaquette Bianchi Toy Model)
+23. LatticeBianchiIdentity3Cube.lean (PREPRINT-2026-GSL-10 / Exact 3-Cube Non-Abelian Bianchi Identity)
