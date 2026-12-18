@@ -19,3 +19,4 @@ Included Modules:
 13. AsymptoticFreedomRGScale.lean (PREPRINT-2026-GSL-10 / Perturbative SU(3) RG Scaling)
 14. BlockSpinRGStep.lean (PREPRINT-2026-GSL-10 / Block-Spin RG & Large-Field Peierls Suppression)
 15. RGTransferMatrixGap.lean (PREPRINT-2026-GSL-10 / Transfer-Matrix RG Spectral Stability)
+16. RGRemainderContraction.lean (PREPRINT-2026-GSL-10 / Geometric RG Remainder Contraction)
