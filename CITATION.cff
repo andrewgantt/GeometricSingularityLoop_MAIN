@@ -8,10 +8,10 @@ authors:
     affiliation: "Independent Researcher, USA"
 version: "1.0.0"
 date-released: "2026-12-17"
-doi: "10.5281/zenodo.25362921"
+doi: "10.5281/zenodo.NEW_ZENODO_ID"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25362921"
+    value: "10.5281/zenodo.NEW_ZENODO_ID"
     description: "Cyclical Geometric Quantum Electrodynamics (CG-QED) Archive & Lean 4 Extension"
   - type: doi
     value: "10.5281/zenodo.24919222"

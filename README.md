@@ -6,7 +6,7 @@
 
 - **Author:** Andrew Casey Gantt (Independent Researcher, USA)
 - **Preprint ID:** `PREPRINT-2026-GSL-02` (v1.0.0)
-- **CG-QED Zenodo Archive DOI:** [`10.5281/zenodo.25362921`](https://doi.org)
+- **CG-QED Zenodo Archive DOI:** [`10.5281/zenodo.NEW_ZENODO_ID`](https://doi.org)
 - **Repository:** `https://github.com/andrewgantt/GeometricSingularityLoop_QED`
 - **Lean / Mathlib Version:** Lean v4.37.0 (Zero `sorry` placeholders, zero custom axioms)
 - **Foundational Lean 4 Archive DOI:** [`10.5281/zenodo.24919222`](https://doi.org)
@@ -50,7 +50,7 @@ This repository houses the machine-verified Lean 4 / Mathlib formalization (`QED
   year         = 2026,
   publisher    = {Zenodo},
   version      = {v1.0.0},
-  doi          = {10.5281/zenodo.25362921},
+  doi          = {10.5281/zenodo.NEW_ZENODO_ID},
   url          = {https://doi.org}
 }
 ```
