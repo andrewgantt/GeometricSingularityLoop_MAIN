@@ -25,3 +25,4 @@ Included Modules:
 19. HaarPlaquetteAnisotropyBound.lean (PREPRINT-2026-GSL-10 / Haar Plaquette Anisotropy Bound)
 20. ConnectedFourPointNonTriviality.lean (PREPRINT-2026-GSL-10 / Connected 4-Point Cumulant Non-Triviality)
 21. TwoLinkRGDecimationToy.lean (PREPRINT-2026-GSL-10 / 2-Link RG Decimation Toy Model)
+22. FourDPlaquetteBianchiToy.lean (PREPRINT-2026-GSL-10 / 4D 6-Plaquette Bianchi Toy Model)
