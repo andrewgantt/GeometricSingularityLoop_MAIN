@@ -23,3 +23,4 @@ Included Modules:
 17. ContinuumSchwingerSO4.lean (PREPRINT-2026-GSL-10 / Continuum Schwinger & SO(4) Restoration)
 18. OSReconstructionWightman.lean (PREPRINT-2026-GSL-10 / OS Reconstruction & Non-Triviality)
 19. HaarPlaquetteAnisotropyBound.lean (PREPRINT-2026-GSL-10 / Haar Plaquette Anisotropy Bound)
+20. ConnectedFourPointNonTriviality.lean (PREPRINT-2026-GSL-10 / Connected 4-Point Cumulant Non-Triviality)

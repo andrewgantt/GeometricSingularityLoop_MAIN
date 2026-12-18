@@ -42,3 +42,4 @@ ot\sim \gamma} \|z(\gamma')\|e^{a(\gamma')} \le a(\gamma)$), sub-unity activity 
 18. `OSReconstructionWightman.lean` — Osterwalder–Schrader Cauchy–Schwarz inequality, GNS null-subspace linearity, strict contraction semigroup ($e^{-\Delta_{	ext{phys}}t}\Vert\psi\Vert < \Vert\psi\Vert$), and connected 4-point non-triviality ($S_4^c 
 eq 0$).
 19. `HaarPlaquetteAnisotropyBound.lean` — Normalized Haar-measure triangle bound, quadratic-to-linear hypercubic anisotropy domination ($K_{	ext{aniso}} a_k^2 \le K_{	ext{rot}} a_k$), and Haar-integrated Schwinger anisotropy bound discharging Module 17.
+20. `ConnectedFourPointNonTriviality.lean` — Ursell connected 4-point cumulant ($S_4^c = S_4 - 3S_2^2$), compact group excess-kurtosis bound ($S_4^c < 0$), and continuum persistence of interacting non-triviality ($|S_4^{c,\infty}| \ge c_{	ext{int}} > 0$).
