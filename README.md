@@ -29,3 +29,6 @@
   url          = {https://doi.org}
 }
 ```
+
+### Lattice Yang–Mills Extension (Module 10)
+10. `LatticeSU3MassGapToy.lean` — Finite-volume Wilson plaquette gauge invariance, fundamental $SU(3)$ Casimir spectrum $C_2(\mathbf{3}) = \frac{4}{3}I_3$, and strong-coupling glueball mass gap $\Delta_{\text{gap}} = 3g_s^2 / R_0 > 0$ at Compton lattice spacing $a = R_0$.

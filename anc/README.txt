@@ -13,3 +13,4 @@ Included Modules:
 7. GeneralRelativityCurvature.lean
 8. MultiBodyEntanglementScattering.lean
 9. CosmologicalVacuumExpansion.lean
+10. LatticeSU3MassGapToy.lean (PREPRINT-2026-GSL-06 / Lattice SU(3) Extension)
