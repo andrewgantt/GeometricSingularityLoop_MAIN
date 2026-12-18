@@ -9,13 +9,6 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Data.Complex.Basic
 
-/-!
-# Cyclical Geometric Quantum Electrodynamics (CG-QED) — Unified Lean 4 Extension
-- **Author:** Andrew Casey Gantt
-- **Companion Preprint:** PREPRINT-2026-GSL-02 (extending PREPRINT-2026-GSL-01)
-- **Lean / Mathlib Version:** Lean v4.37.0 (Zero `sorry`, zero custom axioms)
--/
-
 noncomputable section
 
 open Complex Real
@@ -125,74 +118,6 @@ theorem helical_rotational_baseline :
     rw [this, Real.sin_pi_div_two]
   rw [hsin3, div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
-
-lemma sin_add_pi_div_four_custom (x : ℝ) :
-    Real.sin (x + Real.pi / 4) = (Real.sin x + Real.cos x) / Real.sqrt 2 := by
-  rw [Real.sin_add, Real.sin_pi_div_four, Real.cos_pi_div_four]
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
-  rw [eq_div_iff (Real.sqrt_ne_zero'.mpr (by norm_num))]
-  calc
-    (Real.sin x * (Real.sqrt 2 / 2) + Real.cos x * (Real.sqrt 2 / 2)) * Real.sqrt 2
-      = (Real.sin x + Real.cos x) * (Real.sqrt 2 * Real.sqrt 2) / 2 := by ring
-    _ = (Real.sin x + Real.cos x) * 2 / 2 := by rw [hsq]
-    _ = Real.sin x + Real.cos x := by ring
-
-lemma mod_factor_shifted (δp : ℝ) :
-    (Real.sin (Real.pi * (1 + δp) / 4)) ^ 2 = (1 + Real.sin (Real.pi * δp / 2)) / 2 := by
-  have h_split : Real.pi * (1 + δp) / 4 = Real.pi * δp / 4 + Real.pi / 4 := by ring
-  rw [h_split, sin_add_pi_div_four_custom]
-  have h_sq : ((Real.sin (Real.pi * δp / 4) + Real.cos (Real.pi * δp / 4)) / Real.sqrt 2) ^ 2 =
-      ((Real.sin (Real.pi * δp / 4)) ^ 2 + (Real.cos (Real.pi * δp / 4)) ^ 2 +
-        2 * Real.sin (Real.pi * δp / 4) * Real.cos (Real.pi * δp / 4)) / 2 := by
-    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-    ring
-  rw [h_sq, Real.sin_sq_add_cos_sq]
-  have h_double : Real.pi * δp / 2 = 2 * (Real.pi * δp / 4) := by ring
-  rw [h_double, Real.sin_two_mul]
-
-lemma alpha_shifted (δp : ℝ) :
-    phaseAlpha (1 + δp) = (Real.pi / 2) * Real.cos (Real.pi * δp / 2) := by
-  unfold phaseAlpha
-  have h_split : Real.pi * (1 + δp) / 2 = Real.pi * δp / 2 + Real.pi / 2 := by ring
-  rw [h_split, Real.sin_add_pi_div_two]
-
-theorem energyRot_shifted_exact (δp : ℝ) :
-    energyRot (1 + δp) =
-      (1 / 2) * (1 + Real.sin (Real.pi * δp / 2)) *
-        (Real.sin ((Real.pi / 2) * Real.cos (Real.pi * δp / 2))) ^ 2 := by
-  unfold energyRot
-  rw [mod_factor_shifted, alpha_shifted]
-  ring
-
-lemma one_sub_cos_le_half_sq (θ : ℝ) :
-    1 - Real.cos θ ≤ θ ^ 2 / 2 := by
-  linarith [Real.one_sub_sq_div_two_le_cos (x := θ)]
-
-theorem angular_factor_fourth_order_bound (δp : ℝ) :
-    1 - (Real.pi ^ 6 / 256) * δp ^ 4 ≤ (Real.sin (phaseAlpha (1 + δp))) ^ 2 ∧
-      (Real.sin (phaseAlpha (1 + δp))) ^ 2 ≤ 1 := by
-  rw [alpha_shifted]
-  refine ⟨?_, Real.sin_sq_le_one _⟩
-  set θ := Real.pi * δp / 2
-  set φ := (Real.pi / 2) * (1 - Real.cos θ)
-  have h_shift : (Real.pi / 2) * Real.cos θ = Real.pi / 2 - φ := by
-    dsimp [φ]; ring
-  rw [h_shift, Real.sin_pi_div_two_sub]
-  have h_pyth : (Real.cos φ) ^ 2 = 1 - (Real.sin φ) ^ 2 := by
-    linarith [Real.sin_sq_add_cos_sq φ]
-  rw [h_pyth]
-  have h_φ_nonneg : 0 ≤ φ := by
-    dsimp [φ]
-    exact mul_nonneg (by positivity) (sub_nonneg.mpr (Real.cos_le_one θ))
-  have h_φ_upper : φ ≤ (Real.pi / 2) * (θ ^ 2 / 2) := by
-    dsimp [φ]
-    exact mul_le_mul_of_nonneg_left (one_sub_cos_le_half_sq θ) (by positivity)
-  have h_sin_φ : (Real.sin φ) ^ 2 ≤ φ ^ 2 := Real.sin_sq_le_sq
-  have h_φ_sq : φ ^ 2 ≤ ((Real.pi / 2) * (θ ^ 2 / 2)) ^ 2 := by
-    nlinarith
-  have h_expand : ((Real.pi / 2) * (θ ^ 2 / 2)) ^ 2 = (Real.pi ^ 6 / 256) * δp ^ 4 := by
-    dsimp [θ]; ring
-  linarith
 
 def maxwellSourceLagrangian (μ₀ J F A : ℝ) : ℝ :=
   -(1 / (4 * μ₀)) * F ^ 2 - J * A

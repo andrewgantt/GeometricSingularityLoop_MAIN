@@ -1,7 +1,8 @@
-Ancillary Files for PREPRINT-2026-GSL-02
-=========================================
-Title: Cyclical Geometric Quantum Electrodynamics (CG-QED): Finite Compton-Scale Manifold Dynamics, U(1) Gauge Covariance, and Phase-Perturbative Anomalous Magnetic Moment
+Ancillary Files for PREPRINT-2026-GSL-02 & PREPRINT-2026-GSL-03
 Author: Andrew Casey Gantt (Independent Researcher, USA)
+Archive DOI: 10.5281/zenodo.25362921
 
-Included Ancillary File:
-- QEDExtension.lean: Complete Lean 4 / Mathlib (v4.37.0) formal verification of U(1) gauge invariance, covariant derivative equivariance, normalized mass-energy conservation, global fourth-order topological flatness bounds, and coupled Maxwell-manifold Euler-Lagrange stationarity conditions (zero sorry placeholders, zero custom axioms).
+Contents (Lean v4.37.0, Zero `sorry`, Zero Custom Axioms):
+- QEDExtension.lean: U(1) gauge covariance, energy partition conservation, and Maxwell-manifold Euler-Lagrange conditions.
+- TaylorFlatnessExtension.lean: Explicit fourth-order Taylor expansion and O(|δp|^5) remainder bound for E_rot(1 + δp).
+- ElectroweakExtension.lean: Non-Abelian SU(2) unitary doublet norm preservation, matrix covariant derivative equivariance, and chiral symmetry breaking across loop milestones.
