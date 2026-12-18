@@ -41,3 +41,4 @@ ot\sim \gamma} \|z(\gamma')\|e^{a(\gamma')} \le a(\gamma)$), sub-unity activity 
 17. `ContinuumSchwingerSO4.lean` — Dyadic continuum convergence ($a_k = a_0/2^k 	o 0$), exact $SO(4)$ rotational invariance restoration ($S_\infty(Rx) = S_\infty(x)$), and continuum Osterwalder–Schrader reflection positivity.
 18. `OSReconstructionWightman.lean` — Osterwalder–Schrader Cauchy–Schwarz inequality, GNS null-subspace linearity, strict contraction semigroup ($e^{-\Delta_{	ext{phys}}t}\Vert\psi\Vert < \Vert\psi\Vert$), and connected 4-point non-triviality ($S_4^c 
 eq 0$).
+19. `HaarPlaquetteAnisotropyBound.lean` — Normalized Haar-measure triangle bound, quadratic-to-linear hypercubic anisotropy domination ($K_{	ext{aniso}} a_k^2 \le K_{	ext{rot}} a_k$), and Haar-integrated Schwinger anisotropy bound discharging Module 17.
